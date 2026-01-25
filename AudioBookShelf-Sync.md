@@ -54,7 +54,7 @@ Map AuralArchive's download folder to AudioBookShelf:
 
 ### NOTE ###
 
-When performing an initial sync to ABS it is best to do a manual sync and it will take a few moments depending on libary size. After the inital sycn perform a bulk metadata update via the libary page and the select books option. Depending on the size on the library this could take a while. This will grab all the metadata AuralArchive needs for your library. 
+When performing an initial sync to ABS it is best to do a manual sync and it will take a few moments depending on libary size. After the inital sycn perform a bulk metadata update via the libary page and the select books option. Depending on the size of the library this could take a while. This will grab all the metadata AuralArchive needs for your library. 
 
 ### Manual Sync from AuralArchive to AudioBookShelf
 

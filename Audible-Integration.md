@@ -35,7 +35,7 @@ AuralArchive uses a secure modal-based authentication flow:
 - **Your password is not stored** - only the device token is saved
 - **2FA is strongly recommended** for better security
 - **Select the correct marketplace** matching your Audible account region
-- The authentication uses the official Audible API library
+
 
 ## Library Management
 
@@ -97,16 +97,6 @@ Download all your Audible audiobooks at once:
    - **Standard Quality** - Good quality, smaller files
 5. Monitor progress in **Downloads** page
 
-### Bulk Download
-
-Download multiple audiobooks at once:
-
-1. Go to **Library** page
-2. Select audiobooks using checkboxes
-3. Click **Bulk Actions** → **Download Selected**
-4. Confirm download
-5. Monitor progress in **Downloads** page
-
 ## Download Quality Options
 
 | Quality | Bitrate | Format | File Size (per hour) |
@@ -120,15 +110,7 @@ Download multiple audiobooks at once:
 
 ### Conversion
 
-Downloaded AAX files can be automatically converted:
-
-1. Go to **Settings** → **Conversion**
-2. Enable **Auto-convert after download**
-3. Select output format:
-   - **M4B** - Recommended for audiobooks (chapter support)
-   - **MP3** - Universal compatibility
-   - **FLAC** - Lossless quality (large files)
-4. Set qualiCache Won't Refresh
+Downloaded AAX/C files will be automatically converted to M4B.
 
 **Problem:** New purchases don't appear in library
 
@@ -159,7 +141,7 @@ Downloaded AAX files can be automatically converted:
 **Problem:** Sync fails or times out
 
 **Solutions:**
-1. Check authentication status: **Settings** → **Audible Integration**
+1. Check authentication status: **Settings** → **Audible**
 2. Re-authenticate if needed
 3. Check internet connection
 4. Review logs: **Settings** → **Logs**
@@ -190,6 +172,6 @@ Downloaded AAX files can be automatically converted:
 ## Next Steps
 
 After setting up Audible integration:
-1. **[Configure AudioBookShelf](AudioBookShelf-Sync)** - Set up playback server
+1. **[Configure AudioBookShelf](AudioBookShelf-Sync)** - Set up library import and sync
 2. **[Manage Downloads](Downloads-and-Queue)** - Learn about download management
 3. **[Explore Library Features](Library-Management)** - Organize your collection

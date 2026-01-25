@@ -1,5 +1,3 @@
-# First Time Setup
-
 After installing AuralArchive, you'll need to complete the initial setup process.
 
 ## Initial Configuration

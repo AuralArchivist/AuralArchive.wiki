@@ -1,81 +1,54 @@
-Welcome to **AuralArchive** - a comprehensive audiobook library management system that integrates with Audible, AudioBookShelf, and various torrent indexers to help you build and manage your audiobook collection.
+# AuralArchive
 
-## What is AuralArchive?
+AuralArchive is a self-hosted web app for people who care about their audiobook collection. It keeps track of what you own and what you're still waiting for, goes and finds the books you're missing, and files everything into a tidy, consistently named library folder that players like Audiobookshelf can serve straight away.
 
-AuralArchive is a self-hosted web application that serves as a central hub for:
-- **Syncing** your Audible library and downloading audiobooks
-- **Integrating** with AudioBookShelf for playback and library management
-- **Searching** multiple indexers for copyright-free and open-source audiobooks
-- **Managing** downloads through various download clients (qBittorrent, Deluge, Transmission)
-- **Converting** audiobooks between formats (AAX to M4B, MP3, etc.)
-- **Organizing** metadata, cover art, and file naming
+Behind the scenes it reads book details from Audible, follows your favourite authors and series so new releases don't slip past you, searches your indexers, hands the best release to your download client, and imports the finished files for you.
 
-## Quick Start
+> Found a bug or something that doesn't feel right? Please open an issue on the [issue tracker](https://github.com/AuralArchivist/AuralArchive/issues). Every report helps.
 
-1. **[Installation](Installation)** - Set up AuralArchive using Docker or bare metal
-2. **[First Time Setup](First-Time-Setup)** - Configure your instance and create admin account
-3. **[Audible Integration](Audible-Integration)** - Connect your Audible account
-4. **[AudioBookShelf Sync](AudioBookShelf-Sync)** - Sync with your AudioBookShelf server
-5. **[Library Management](Library-Management)** - Browse and manage your collection
+## Where to start
 
-## Key Features
+1. **[Installation](Installation)**: Docker is the easy route, but running it directly with Python works too.
+2. **[First Time Setup](First-Time-Setup)**: create your account and tell AuralArchive where your books live.
+3. **[Audible Integration](Audible-Integration)**: sign in so your Audible library shows up.
+4. **[Downloads and Queue](Downloads-and-Queue)**: connect an indexer and a download client when you're ready to fill the gaps.
 
-### Library Management
-- Sync your entire Audible library
-- Two-way sync with AudioBookShelf
-- Browse by title, author, series, or narrator
-- Advanced filtering and sorting
-- Bulk operations (download, mark as read, etc.)
+You don't have to do it all on day one. Each step is optional and you can come back to it later.
 
-### Download Management
-- Download audiobooks directly from Audible
-- Search and download from multiple indexers
-- Queue management with priority control
-- Progress tracking and notifications
-- Automatic conversion to preferred formats
+## What it can do
 
-### Metadata & Organization
-- Automatic metadata fetching from Audnexus
-- Cover art management and caching
-- Flexible file naming templates
-- Series tracking and organization
-- Author and narrator management
+- **Your library**: every book you own or want, with covers, series, narrators, ratings and runtime.
+- **Authors and series**: see exactly which books you're missing from a series or an author's catalogue, and add them in one click.
+- **Search and Discover**: look up anything in the Audible catalogue, or let AuralArchive suggest books based on what you already like.
+- **Release Calendar**: follow the genres and keywords you care about and see what's coming out, day by day.
+- **Hardcover**: trending books, new releases, lists and your own Hardcover shelves.
+- **Automatic downloads**: AuralArchive searches your indexers for wanted books and sends the best match to your download client, following the rules you set.
+- **Audible downloads**: download the books you own on Audible and convert them to M4B.
+- **Importing**: bring in books you already have, or adopt an organised library exactly where it sits.
+- **Library check**: notices when books are moved, go missing or turn up, and keeps the database honest.
+- **Multiple libraries**: keep children's books, another language or a second disk in their own folders, with new books sent to the right one.
+- **Audiobookshelf**: an optional connection for listening progress, next-in-series alerts and metadata matching.
+- **Notifications**: the bell in the header keeps you posted about finished downloads, failures, new releases and anything that needs your attention.
 
-### Integration
-- **Audible**: Direct downloads with authentication
-- **AudioBookShelf**: Two-way sync with progress tracking
-- **Download Clients**: qBittorrent
+## The pages in this wiki
 
-## Documentation
+| Page | What you'll find |
+|---|---|
+| [Installation](Installation) | Docker, running without Docker, NAS setups and updating |
+| [First Time Setup](First-Time-Setup) | Your account, storage folders and the first settings worth a look |
+| [Audible Integration](Audible-Integration) | Signing in, syncing your library and Audible downloads |
+| [Library Management](Library-Management) | The library, authors, series, the library check and hidden titles |
+| [Search and Metadata](Search-and-Metadata) | Search, Discover, the Release Calendar and keeping details fresh |
+| [Downloads and Queue](Downloads-and-Queue) | Download clients, indexers, automatic downloads and the queue |
+| [Importing](Importing) | Manual import and Library Import |
+| [Multiple Libraries](Multiple-Libraries) | Several library folders and how new books find their home |
+| [Hardcover](Hardcover) | Connecting Hardcover and browsing it |
+| [Audiobookshelf](Audiobookshelf) | Listening progress, next in series and metadata matching |
+| [Settings](Settings) | A tour of every settings section |
+| [Troubleshooting](Troubleshooting) | Common problems, logs and backups |
 
-- **[Installation](Installation)** - Docker and bare metal setup instructions
-- **[First Time Setup](First-Time-Setup)** - Initial configuration guide
-- **[Audible Integration](Audible-Integration)** - Connect and sync Audible library
-- **[AudioBookShelf Sync](AudioBookShelf-Sync)** - Configure AudioBookShelf integration
-- **[Library Management](Library-Management)** - Manage your audiobook collection
-- **[Downloads and Queue](Downloads-and-Queue)** - Download management and conversion
-- **[Search and Metadata](Search-and-Metadata)** - Search sources and metadata management
-- **[Troubleshooting](Troubleshooting)** - Common issues and solutions
+## What you need
 
-## System Requirements
-
-- **Docker**: Recommended method (Docker 20.10+, Docker Compose 2.0+)
-- **Python**: 3.11+ (for bare metal installation)
-- **Storage**: Varies based on library size (plan for ~500MB per audiobook average)
-- **RAM**: 2GB minimum, 4GB+ recommended for large libraries
-- **CPU**: Modern multi-core processor recommended for conversions
-
-## Getting Help
-
-If you encounter issues:
-1. Check the **[Troubleshooting](Troubleshooting)** page
-2. Review application logs in the Settings page
-3. Open an issue on GitHub with relevant log excerpts
-
-## Contributing
-
-Contributions are welcome! Please open an issue or pull request on the GitHub repository.
-
----
-
-**Ready to get started?** Head to the **[Installation](Installation)** page to set up your instance.
+- Docker (recommended), or Python 3.14 on Linux. The free-threaded build of Python is recommended; see [Installation](Installation).
+- FFmpeg, if you run without Docker. The Docker image already has it.
+- On Windows, use Docker Desktop. macOS isn't supported.

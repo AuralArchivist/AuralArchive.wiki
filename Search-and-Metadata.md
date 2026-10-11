@@ -1,257 +1,81 @@
-Learn about searching for audiobooks and managing metadata in AuralArchive.
+# Search and Metadata
 
-## Metadata Sources
+## Search
 
-AuralArchive fetches metadata from Audible to ensure accurate information.
+**Search** looks things up in the Audible catalogue. Type a title, an author or a series and see what comes back.
 
-### Primary Source
+- Grid, list and table views
+- **Filter**: All Results, In Library, Not in Library, Wanted, Downloadable
+- **Sort**: Relevance, Title, Author, Rating or Release Date
+- The summary bar shows how many results you already have or want
 
-**Audible API**
-- Audiobook-specific metadata from Audible catalog
-- Narrator information
-- Accurate durations and runtime
-- Series information and book numbers
-- High-quality cover art
-- Customer ratings and review counts
-- Release dates and publisher information
-- Region-specific information
-- Always accurate for Audible purchases
+Each result shows its cover, series and book number, narrator, runtime and rating. **Details** opens the full record, **Similar** finds related books, and the status button adds the book to your library as Wanted, or tells you it's already there.
 
-The system uses multiple search strategies to find the best metadata match:
-1. **ASIN Search** - Direct lookup if ASIN is available
-2. **Title + Author Search** - Combined search for best match
-3. **Title-Only Search** - Fallback if author information unavailable
+If you have more than one library, clicking **Add** asks which one the book should go to. Leave it on **Automatic** and your routing rules decide, or pick a library yourself. You can change it later in the book's details. See [Multiple Libraries](Multiple-Libraries).
 
-Metadata is automatically selected based on confidence matching against your book's existing information.
+Looking for a *download* rather than a book? Open the book in your Library and use **Interactive Download**, which searches your indexers. See [Downloads and Queue](Downloads-and-Queue).
 
-**Note**: Additional metadata sources (such as Audnexus, OpenLibrary, and others) will be integrated over time to provide more comprehensive metadata coverage and improve matching for non-Audible titles.
+## Discover
 
-## Automatic Metadata Fetching
+**Discover** is for when you don't know what you want next. It suggests books based on what you already own, so it needs an Audible sign-in (**Settings › Connected Services**).
 
-### On Import
+- **Recommended For You**: books from your favourite authors and series, plus best sellers in the Audible categories you own the most of
+- **Browse Genres**: pick a category and wander through it
+- **New Releases** and **Popular Books** from your favourite categories. Popular Books is a single ranking across all of them, based on best-seller position, how many people rated a book and its average rating.
 
-When adding audiobooks, metadata is automatically fetched:
+The genre list refreshes on the schedule in **Settings › Discovery**, or straight away with **Sync Now**.
 
-1. File is scanned for embedded metadata (ID3, M4A tags)
-2. ASIN or ISBN is extracted (if present)
-3. Audible API is queried using search strategies
-4. Best match is selected based on confidence
-5. Metadata is applied to library entry
+Want to know what other readers are into? The Hardcover community's trending books and lists are on the [Hardcover](Hardcover) page.
 
-### On Sync
+## Release Calendar
 
-When syncing from Audible or AudioBookShelf:
-- Metadata is automatically included
-- No manual lookup needed
-- Can be refreshed later if needed
+The **Release Calendar** shows what's coming out for the things you follow, so a new book in your favourite genre doesn't sneak past you.
 
-### Manual Refresh
+You choose what to follow in **Settings › Discovery › Release Calendar**. A watch can be a **Tag** (an Audible genre such as Space Opera) or a **Keyword** (such as LitRPG, optionally limited to a tag; Audible has no LitRPG genre, so a keyword is the way to follow it). Your own Wanted books that aren't out yet always appear too.
 
-Update metadata for existing audiobooks:
+The page gives you:
+- tiles for what's releasing today, in the next 7 and 30 days, and your unreleased Wanted books
+- a small month view to jump to a date, with dots on busy days and the ones that have a Wanted book
+- filters for each watch, a search box, and **Show recent releases** to look back as well
+- a day-by-day timeline of covers. Click one to open its details in a side panel.
 
-**Single Book:**
-1. Go to **Library** page
-2. Click audiobook card to open details modal
-3. Click **Update Metadata** button
-4. System automatically fetches latest metadata from configured sources
-5. Page reloads with updated information
+Nothing is added to your library on its own. When something catches your eye, use **Add**. The dashboard also has a **Releasing This Week** row, and the bell tells you about books releasing today and this week. The calendar refreshes daily by default; the schedule lives in **Settings › Metadata**, or press **Refresh** on the page.
 
-**Bulk Refresh:**
-1. Click **Select Books** button in toolbar
-2. Select multiple audiobooks using checkboxes
-3. Click **Update Metadata** in the selection toolbar
-4. Progress modal shows real-time update status
-5. Library refreshes when complete
+## Where the details come from
 
-The system automatically selects the best metadata source and updates all fields.
+Book details (title, authors, narrators, series and book number, runtime, rating, release date, publisher, summary and cover) come from Audible, looked up by ASIN. Books without an ASIN are matched by title and author first.
 
-## Cover Art Management
+Covers are cached locally in the app data `cache/` folder, so pages load quickly. **Settings › Maintenance › Clear Image Cache** empties it, and covers are fetched again as they're needed.
 
-### Automatic Cover Art
+## Keeping details fresh
 
-- Downloaded automatically with metadata from Audible API
-- High-quality images cached locally for performance
-- Updated automatically when metadata is refreshed
-- Fallback to placeholder if no cover available
+**Settings › Metadata › Scheduled Refresh** runs these jobs in the background:
 
-### Cover Art Cache
+| Job | What it does |
+|---|---|
+| Library | Checks your library folder for moved, missing and new books (see [Library Management](Library-Management#library-check)) |
+| Series | Finds new titles and series details, so new books show up as missing |
+| Books | Refreshes book details, ratings and covers |
+| Authors | Fetches author bios and photos |
+| Hardcover | Links books to Hardcover (see [Hardcover](Hardcover#linking-your-library)) |
+| Release calendar | Looks for upcoming titles for your watches |
 
-Image caching is managed through backend API endpoints:
+Each job can run daily, every 3 days, weekly, every 2 weeks, monthly, or not at all, and each has its own **Run now** button. **Pace** sets the pause between Audible requests, from 1 to 10 seconds; slower is gentler on Audible. Authors with no details yet are fetched shortly after startup. Series work the same way: when you add books, their series are looked up in the background within a few minutes, and that doesn't need an Audible sign-in.
 
-- **Cache Statistics**: View total images cached, cache size, and hit rate via API
-- **Clear Cache**: Remove all cached images (they will be re-downloaded as needed)
-- **Optimize**: Backend automatically manages cache cleanup
+You can also refresh a single book from its details window, a series from its series page, or a bunch of books at once with **Select Books** in the Library.
 
-Cache management tools are available through the backend API but not exposed in a dedicated Settings UI tab. Images are automatically cached when fetched and cleared when needed.
+## When things go wrong
 
-## Searching for Audiobooks
+**Search finds nothing**
+- Try fewer words, part of the title, or the series name.
+- Check the marketplace on your Audible sign-in. Catalogues differ from country to country.
 
-### Search Page
+**A book has wrong or missing details**
+- Refresh it from its details window.
+- Check its ASIN is right.
 
-The **Search** page lets you discover audiobooks from the Audible catalog:
+**Covers won't load**
+- Refresh the book, or clear the image cache in **Settings › Maintenance**.
 
-1. Navigate to **Search** from the main menu
-2. Enter search terms (title, author, or series)
-3. Click **Search** button
-4. Browse results in Grid, List, or Table view
-5. Filter results:
-   - **All Results** - Everything
-   - **In Library** - Books you already have
-   - **Not in Library** - New discoveries
-   - **Wanted** - Books on your wishlist
-   - **Downloadable** - Available for download
-6. Sort by Relevance, Title, Author, Rating, or Release Date
-
-### Adding Books from Search
-
-From search results, you can:
-- View detailed book information
-- Add books to your library
-- Mark books as "Wanted"
-- See which books you already own
-- Download owned Audible titles
-
-### Discover Page
-
-Explore curated audiobook recommendations and trending titles on the **Discover** page.
-
-## Series Management
-
-### Automatic Series Detection
-
-AuralArchive automatically detects series from metadata:
-- Series name extracted from Audible and metadata sources
-- Book position/number identified automatically
-- Series information displayed in book details
-
-### Series Page
-
-View and manage your series collection:
-
-1. Go to **Series** page from navigation
-2. View all tracked series with:
-   - Series title
-   - Total books in series
-   - Number owned vs missing
-   - Completion percentage
-3. Switch between Table View and Compact View
-4. Sort by title, book count, or completion percentage
-5. Search for specific series
-6. Click any series to view all books in that series
-
-**Note**: Series information comes from metadata sources and is automatically managed. Manual editing of series assignments is not currently available through the UI.
-
-## Metadata Fields
-
-### Standard Fields
-
-| Field | Description |
-|-------|-------------|
-| **Title** | Main title of audiobook |
-| **Subtitle** | Secondary title or tagline |
-| **Author(s)** | Book author(s), comma-separated |
-| **Narrator(s)** | Voice actor(s), comma-separated |
-| **Publisher** | Publishing company |
-| **Release Date** | Publication date |
-| **Language** | Primary language (ISO code) |
-| **Duration** | Length in hours:minutes:seconds |
-
-### Identifiers
-
-| Field | Description |
-|-------|-------------|
-| **ASIN** | Amazon Standard Identification Number |
-| **ISBN** | International Standard Book Number |
-| **ISBN-13** | 13-digit ISBN |
-| **Audible ID** | Internal Audible identifier |
-
-### Extended Fields
-
-| Field | Description |
-|-------|-------------|
-| **Series** | Series name |
-| **Series Position** | Book number in series |
-| **Description** | Long-form summary |
-| **Genres** | Categories/genres, comma-separated |
-| **Tags** | Custom user tags |
-| **Rating** | User or Audible rating (0-5 stars) |
-
-## Troubleshooting
-
-### Metadata Not Found
-
-**Problem:** No metadata found for audiobook
-
-**Solutions:**
-1. Use **Update Metadata** button to retry automatic fetch
-2. Check if ASIN is correct in the book details
-3. Verify internet connection
-4. Check logs for specific errors
-5. If book is very new or obscure, metadata may not be available yet
-
-### Wrong Metadata
-
-**Problem:** Incorrect information fetched
-
-**Solutions:**
-1. Click **Update Metadata** to re-fetch from sources
-2. If book has ASIN, verify it's correct
-3. Check logs to see which metadata source was used
-4. Some books may have limited metadata available
-
-### Cover Art Not Loading
-
-**Problem:** Cover images don't display
-
-**Solutions:**
-1. Refresh metadata to re-download cover art
-2. Check browser console for image loading errors
-3. Verify internet connection
-4. Clear browser cache and reload page
-5. Check that image cache service is running (backend)
-
-### Series Order Wrong
-
-**Problem:** Books in wrong order in series
-
-**Solutions:**
-1. Update metadata to refresh series information
-2. Check Audible catalog for correct order
-3. Series order comes from metadata sources - no manual override available
-4. Report incorrect series data to Audible if found
-
-### Duplicate Authors/Narrators
-
-**Problem:** Same person listed multiple times with slight variations
-
-**Solutions:**
-1. Update metadata to get standardized names
-2. Different sources may use different name formats
-3. Metadata service attempts to normalize common variations automatically
-
-## Best Practices
-
-### Metadata Accuracy
-- Update metadata after importing audiobooks to ensure latest information
-- Use the Search page to find correct ASIN for books
-- Bulk update metadata periodically to keep library current
-
-### Cover Art
-- Cover art is automatically managed by the system
-- High-quality images are fetched from Audible API
-- Images are cached locally for better performance
-
-### Series Organization
-- Series information is automatically detected from metadata
-- Use the Series page to track completion and find missing books
-- Series order is maintained by metadata sources
-
-### Maintenance
-- Periodically use bulk metadata update for older entries
-- Use the Search page to discover new audiobooks
-- Check Series page to identify gaps in your collections
-
-## Next Steps
-
-If you encounter issues, check the troubleshooting guide:
-1. **[Troubleshooting](Troubleshooting)** - Common problems and solutions
+**A series is in the wrong order**
+- Refresh the series from its page. The order comes from Audible's series data.

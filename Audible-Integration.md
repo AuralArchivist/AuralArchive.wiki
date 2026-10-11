@@ -1,177 +1,74 @@
-Connect your Audible account to AuralArchive to sync your library and download audiobooks.
+# Audible Integration
 
-## Prerequisites
+Signing in to Audible is what turns AuralArchive from a catalogue into *your* library. Once you're connected, it can:
 
-- Active Audible account
-- Valid Audible credentials
-- Chrome or Chromium browser (for authentication)
+- bring the books you own on Audible into your library
+- download those books and convert them to M4B
+- keep your Audible wishlist and your Wanted list in step
 
-## Authentication Process
+You don't need to sign in to search the catalogue, look at book details or follow series. That all works without an account.
 
-AuralArchive uses a secure modal-based authentication flow:
+## Signing in
 
-### How It Works
+1. Open **Settings › Connected Services** and choose **Audible**.
+2. Enter your Audible **Email** and **Password**, and pick your **Marketplace** (US, UK, CA, AU, DE, FR, IT or ES).
+3. Click **Connect Account**.
+4. If Amazon asks for a one-time passcode, enter the code from your authenticator app, SMS or email, then click **Verify**.
 
-1. Go to **Settings** → **Audible**
-2. Click **Authenticate**
-3. A dialog appears asking for:
-   - **Email**: Your Audible account email
-   - **Password**: Your Audible password
-   - **Marketplace**: Select your region (US, UK, CA, AU, DE, FR, IT, ES)
-4. Click **Continue**
-5. **If you have 2FA enabled** (recommended):
-   - A second dialog will appear asking for your OTP code
-   - Check your authenticator app or SMS
-   - Enter the 6-digit code
-   - Click **Verify**
-6. **Success!**
-   - Your credentials are exchanged for a device token
-   - The token is stored securely
-   - Your password is **never** stored
-7. You'll see a success message confirming authentication
+Your password is only used for that sign-in and is never stored. What AuralArchive keeps is the device sign-in Audible hands out, encrypted, in the `secrets/` folder of your app data.
 
-### Important Notes
+If the sign-in ever expires or gets revoked, the Audible card says so and the notification bell lets you know. Just sign in again from the same place.
 
-- **Your password is not stored** - only the device token is saved
-- **2FA is strongly recommended** for better security
-- **Select the correct marketplace** matching your Audible account region
+## Syncing your library
 
+The Audible card has a handful of tools:
 
-## Library Management
+| Button | What it does |
+|---|---|
+| **Full Sync** | Reads your whole Audible library and updates every title |
+| **Quick Sync** | Only picks up recent purchases and changes, so it's much faster |
+| **Refresh Cache** | Refreshes the cached copy of your Audible library |
+| **Validate** | Checks your library records against Audible |
+| **Download All** | Queues every book you own for download |
+| **Export** | Exports your Audible library as a list |
+| **Load Stats** | Shows some statistics about your library |
 
-Once authenticated, your Audible library is automatically cached.
+Quick Sync is the one you'll use most. Save Full Sync for when something looks off.
 
-### Viewing Your Library
+On the Library page, the **Source** filter can show only the books **In my Audible library** or **Not in my Audible library**, which is handy for spotting what came from elsewhere.
 
-1. Go to **Library** page
-2. Your Audible audiobooks appear automatically
-3. Filter by source to show only Audible titles
+## Downloading from Audible
 
-### Refreshing Library Cache
+**Direct Download Settings** on the same card control how Audible downloads behave:
 
-Update your library cache with new purchases:
+- **Preferred Format**: AAXC (Enhanced) or AAX (Legacy)
+- **Audio Quality**: Best available, High or Standard
+- **Fallback to AAX if AAXC fails**
+- **Concurrent Audible downloads**
+- Whether to download chapter metadata, cover artwork, and the supplemental PDF when a book has one
+- Whether to keep voucher files for AAXC downloads
 
-1. Go to **Settings** → **Audible**
-2. Click **Refresh Library Cache**
-3. Wait for the cache to update
-4. New titles will appear in your library
+Downloaded books are decrypted, converted to M4B and imported into your library like any other download. You can watch their progress on the **Downloads** page.
 
-### Metadata Sync
+## Your wishlist
 
-Enrich your library with detailed metadata:
+While you're signed in, anything on your Audible wishlist shows up in AuralArchive as **Wanted**. Add a book to your wishlist on your phone, and it's waiting for you here.
 
-**Quick Sync** - Update recently added or modified books:
-1. Go to **Settings** → **Audible**
-2. Click **Quick Sync**
-3. Background process enriches recent additions
+## When things go wrong
 
-**Full Sync** - Refresh metadata for entire library:
-1. Go to **Settings** → **Audible**
-2. Click **Full Sync**
-3. Background process updates all books (may take time for large libraries)
+**The sign-in fails**
+- Make sure the marketplace matches the country of your Audible account.
+- Give it a few minutes and try again. Amazon limits repeated sign-in attempts.
+- Look in **Settings › Maintenance › Application Logs** for the actual error.
 
-### Bulk Download Entire Library
+**New purchases don't appear**
+- Run **Quick Sync**, and if that doesn't do it, **Full Sync**.
+- Check that the Audible card still says **Connected**.
 
-Download all your Audible audiobooks at once:
+**A download fails**
+- Make sure the book is owned by the signed-in account.
+- If AAXC keeps failing, turn on **Fallback to AAX if AAXC fails**.
+- Check there's enough free space in **Settings › Storage**.
 
-1. Go to **Settings** → **Audible**
-2. Configure download preferences:
-   - **Format**: AAXC (recommended) or AAX
-   - **Quality**: Best, High, or Normal
-   - **Include PDF**: Companion PDFs if available
-   - **Include Cover**: Download cover art
-   - **Include Chapters**: Chapter information
-   - **Concurrent Downloads**: How many simultaneous downloads (1-5)
-3. Click **Download Entire Library**
-4. Monitor progress in **Downloads** page
-
-## Downloading Audiobooks
-
-### Single Download
-
-1. Go to **Library** page
-2. Find the audiobook you want
-3. Click the **Download** button
-4. Select quality:
-   - **High Quality** - Best quality, larger files
-   - **Standard Quality** - Good quality, smaller files
-5. Monitor progress in **Downloads** page
-
-## Download Quality Options
-
-| Quality | Bitrate | Format | File Size (per hour) |
-|---------|---------|--------|---------------------|
-| High | 128 kbps | AAX | ~55 MB |
-| Standard | 64 kbps | AAX | ~28 MB |
-
-**Note:** AAX files are encrypted and require conversion to play in most applications.
-
-## Managing Downloaded Files
-
-### Conversion
-
-Downloaded AAX/C files will be automatically converted to M4B.
-
-**Problem:** New purchases don't appear in library
-
-**Solutions:**
-1. Check authentication status: **Settings** → **Audible**
-2. Re-authenticate if needed
-3. Click **Refresh Library Cache** in Settings → Audible
-4. Check internet connection
-5. Review logs: **Settings** → **Logs**
-6. Verify purchases appear in your Audible account onlinversion**
-4. Set destination folder
-
-## Troubleshooting
-
-### Authentication Fails
-
-**Problem:** Can't authenticate with Audible
-
-**Solutions:**
-1. Clear browser cache and cookies
-2. Try a different browser
-3. Disable VPN/proxy
-4. Check Audible account status
-5. Verify correct marketplace is selected
-
-### Library Won't Sync
-
-**Problem:** Sync fails or times out
-
-**Solutions:**
-1. Check authentication status: **Settings** → **Audible**
-2. Re-authenticate if needed
-3. Check internet connection
-4. Review logs: **Settings** → **Logs**
-5. Try manual sync from Library page
-
-### Download Fails
-
-**Problem:** Downloads fail or are incomplete
-
-**Solutions:**
-1. Verify authentication is still valid
-2. Check disk space availability
-3. Ensure download directory is writable
-4. Review error in Downloads page
-5. Try downloading again
-6. Download not possible due to ownership permissions
-
-### Region/Marketplace Issues
-
-**Problem:** Wrong books appear or books are missing
-
-**Solutions:**
-1. Verify correct marketplace in settings
-2. Re-authenticate with correct marketplace
-3. Some books are region-specific and won't appear in other marketplaces
-
-
-## Next Steps
-
-After setting up Audible integration:
-1. **[Configure AudioBookShelf](AudioBookShelf-Sync)** - Set up library import and sync
-2. **[Manage Downloads](Downloads-and-Queue)** - Learn about download management
-3. **[Explore Library Features](Library-Management)** - Organize your collection
+**Some books are missing or look wrong**
+- Titles differ between marketplaces. Sign in with the marketplace you bought your books in.
